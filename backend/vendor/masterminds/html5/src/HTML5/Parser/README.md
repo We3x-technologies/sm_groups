@@ -8,7 +8,7 @@ of the HTML5 specification, though we do not assume a networking layer.
            ||
       [ Scanner ]       // Breaks down the stream into characters.
            ||
-     [ Tokenizer ]      // Groups characters into syntactic
+     [ Tokenizer ]      // SM Lodge & SM Mahal characters into syntactic
            ||
     [ Tree Builder ]    // Organizes units into a tree of objects
            ||

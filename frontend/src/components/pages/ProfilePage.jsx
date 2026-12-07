@@ -418,10 +418,10 @@ const ProfilePage = ({ onNavigate, isDashboardView = false }) => {
           </h1>
           <p className="profile-hero-subtitle">
             {isStaffUser
-              ? 'Manage your staff credentials and review your SM Groups internal operations profile.'
+              ? 'Manage your staff credentials and review your SM Lodge & SM Mahal internal operations profile.'
               : (isAdminUser
                 ? 'Manage your executive administrator credentials and system access permissions.'
-                : 'Manage your guest account details and explore your SM Groups hospitality privileges.')}
+                : 'Manage your guest account details and explore your SM Lodge & SM Mahal hospitality privileges.')}
           </p>
         </div>
       </section>
@@ -648,7 +648,7 @@ const ProfilePage = ({ onNavigate, isDashboardView = false }) => {
                       <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                     </svg>
                     <h3 className="profile-card__title">
-                      {isStaffUser || isAdminUser ? 'Operational Quick Access' : 'SM Groups Services & Bookings'}
+                      {isStaffUser || isAdminUser ? 'Operational Quick Access' : 'SM Lodge & SM Mahal Services & Bookings'}
                     </h3>
                   </div>
                 </div>

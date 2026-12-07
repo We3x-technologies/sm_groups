@@ -170,7 +170,7 @@ const RegisterPage = ({ onNavigate }) => {
 
           <a href="#hero-section" className="auth-reference-page__brand" onClick={(e) => { e.preventDefault(); onNavigate('/'); }}>
             <span className="auth-reference-page__brand-icon">SM</span>
-            <span className="auth-reference-page__brand-text">Groups</span>
+            <span className="auth-reference-page__brand-text">SM Lodge & SM Mahal</span>
           </a>
         </div>
 
@@ -355,7 +355,7 @@ const RegisterPage = ({ onNavigate }) => {
 
         {/* Footer Copyright */}
         <p className="auth-reference-page__footer">
-          © {new Date().getFullYear()} SM Groups • All rights reserved.
+          © {new Date().getFullYear()} SM Lodge & SM Mahal • All rights reserved.
         </p>
       </div>
     </div>

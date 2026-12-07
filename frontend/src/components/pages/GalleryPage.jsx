@@ -11,7 +11,7 @@ const GalleryPage = ({ onNavigate }) => {
           <div className="page-hero__content">
             <span className="page-hero__badge">Gallery</span>
             <h1 className="page-hero__title">Photo Gallery</h1>
-            <p className="page-hero__desc">Cherished moments from weddings, receptions, and celebrations at SM Groups</p>
+            <p className="page-hero__desc">Cherished moments from weddings, receptions, and celebrations at SM Lodge & SM Mahal</p>
           </div>
         </div>
         <GallerySection />

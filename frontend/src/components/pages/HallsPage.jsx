@@ -311,7 +311,7 @@ const HallsPage = ({ onNavigate }) => {
       <main>
         {/* Hero Section */}
         <div className="page-hero page-hero--service">
-          <img src={serviceMahal} alt="SM Groups Halls & Venues" className="page-hero__bg-img" />
+          <img src={serviceMahal} alt="SM Lodge & SM Mahal Halls & Venues" className="page-hero__bg-img" />
           <div className="page-hero__overlay" />
           <div className="page-hero__content">
             <span className="page-hero__badge">Marriage & Event Venues</span>

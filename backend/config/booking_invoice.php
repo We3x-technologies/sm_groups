@@ -94,8 +94,14 @@ function escapeBookingInvoiceHtml($value): string
 function renderBookingInvoiceHtml(array $booking): string
 {
     $companyName = escapeBookingInvoiceHtml(
-        $_ENV['COMPANY_NAME'] ?? 'SM GROUP'
+        $_ENV['COMPANY_NAME'] ?? 'SM Lodge & SM Mahal'
     );
+    $logoPath = __DIR__ . '/../assets/sm-lodge-mahal-logo.jpeg';
+    $logoBytes = file_get_contents($logoPath);
+    if ($logoBytes === false) {
+        throw new RuntimeException('Unable to load the booking invoice logo.');
+    }
+    $logo = 'data:image/jpeg;base64,' . base64_encode($logoBytes);
     $bookingReference = escapeBookingInvoiceHtml($booking['booking_reference'] ?? '');
     $customerName = escapeBookingInvoiceHtml($booking['customer_name'] ?? '');
     $customerEmail = escapeBookingInvoiceHtml($booking['customer_email'] ?? '');
@@ -134,8 +140,12 @@ function renderBookingInvoiceHtml(array $booking): string
 
     return '<!doctype html><html><head><meta charset="utf-8"><style>'
         . '@page{margin:28px 34px}body{font-family:"DejaVu Sans",sans-serif;color:#172033;font-size:11px}'
-        . '.top{background:#102a43;color:#fff;padding:22px 24px;border-radius:8px}.brand{font-size:20px;font-weight:bold}'
-        . '.title{float:right;text-align:right;font-size:18px;font-weight:bold}.muted{color:#64748b;font-size:9px}'
+        . '.top{background:#102a43;color:#fff;padding:14px 18px;border-radius:8px;width:100%;border-collapse:collapse}'
+        . '.logo-cell{width:76px;vertical-align:middle}.logo{width:68px;height:68px;border-radius:50%}'
+        . '.brand-cell{vertical-align:middle}.brand{font-size:20px;font-weight:bold}'
+        . '.company-details{color:#d9e2ec;font-size:8px;line-height:1.55;margin-top:4px}'
+        . '.title-cell{vertical-align:top;text-align:right;width:34%}.title{font-size:17px;font-weight:bold}'
+        . '.muted{color:#64748b;font-size:9px}'
         . '.meta{width:100%;margin-top:20px;border-collapse:collapse}.meta td{width:50%;vertical-align:top;padding:7px 0}'
         . 'h3{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#334e68;margin:20px 0 8px}'
         . 'table.items{width:100%;border-collapse:collapse;margin-top:8px}.items th{background:#f1f5f9;text-align:left}'
@@ -143,9 +153,13 @@ function renderBookingInvoiceHtml(array $booking): string
         . '.totals{width:52%;margin:16px 0 0 auto;border-collapse:collapse}.totals td{padding:6px 4px}'
         . '.grand{font-size:14px;font-weight:bold;border-top:2px solid #102a43}.note{margin-top:24px;padding-top:10px;border-top:1px solid #e2e8f0;color:#64748b}'
         . '</style></head><body>'
-        . '<div class="top"><span class="brand">' . $companyName . '</span>'
-        . '<span class="title">BOOKING INVOICE</span><div class="muted" style="color:#d9e2ec;margin-top:7px">'
-        . 'Booking reference: ' . $bookingReference . '</div></div>'
+        . '<table class="top"><tr><td class="logo-cell"><img class="logo" src="' . $logo . '" alt="SM Lodge and Mahal"></td>'
+        . '<td class="brand-cell"><div class="brand">' . $companyName . '</div>'
+        . '<div class="company-details">Email: smmahalandlodge@gmail.com<br>'
+        . 'Mobile: (+91 81481 65115, +91 81482 75115)<br>GSTIN: 33CAJPS9992L1ZN</div></td>'
+        . '<td class="title-cell"><div class="title">BOOKING INVOICE</div>'
+        . '<div class="muted" style="color:#d9e2ec;margin-top:7px">Booking reference: '
+        . $bookingReference . '</div></td></tr></table>'
         . '<table class="meta"><tr><td><strong>Guest</strong><br>' . $customerName . '<br>'
         . $customerEmail . '<br>' . $customerPhone . '</td><td class="right">'
         . '<strong>Stay details</strong><br>Check-in: ' . $checkIn . '<br>Check-out: ' . $checkOut
@@ -170,7 +184,7 @@ function renderBookingInvoiceHtml(array $booking): string
         . '<tr><td>Balance due</td><td class="right">' . $currencySymbol
         . number_format((float) ($booking['balance_amount'] ?? 0), 2) . '</td></tr>'
         . '</table><div class="note">Thank you for choosing ' . $companyName
-        . '. This document confirms the booking and payment details recorded by SM GROUP.</div>'
+        . '. This document confirms the booking and payment details recorded by SM Lodge & SM Mahal.</div>'
         . '</body></html>';
 }
 
@@ -226,7 +240,7 @@ function bookingEmailHtml(array $booking, string $recipientType): string
         . '<div class="booking-email-card" style="background:#fff;border:1px solid #e3eaf1;border-radius:16px;overflow:hidden;box-shadow:0 10px 28px rgba(16,42,67,.10)">'
         . '<div style="background:linear-gradient(120deg,#102a43,#176b70);color:#fff;padding:26px 28px">'
         . '<div style="font-size:19px;font-weight:bold;letter-spacing:.3px">'
-        . escapeBookingInvoiceHtml($_ENV['COMPANY_NAME'] ?? 'SM GROUP') . '</div>'
+        . escapeBookingInvoiceHtml($_ENV['COMPANY_NAME'] ?? 'SM Lodge & SM Mahal') . '</div>'
         . '<div style="display:inline-block;margin-top:16px;padding:7px 11px;border:1px solid rgba(255,255,255,.35);border-radius:20px;font-size:11px;letter-spacing:.6px">'
         . ($isAdmin ? 'PAID BOOKING' : '&#10003; BOOKING CONFIRMED') . '</div>'
         . '<div style="font-size:22px;font-weight:bold;margin-top:12px">' . $heading . '</div>'
@@ -255,7 +269,7 @@ function bookingEmailHtml(array $booking, string $recipientType): string
         . 'Payment reference: ' . $paymentId . '<br>'
         . ($isAdmin ? 'The customer confirmation invoice is sent separately.' : 'Your booking invoice PDF is attached for viewing and download.')
         . '</p><div style="margin-top:24px;padding-top:16px;border-top:1px solid #e8eef4;color:#64748b;font-size:12px">'
-        . 'Thank you for choosing ' . escapeBookingInvoiceHtml($_ENV['COMPANY_NAME'] ?? 'SM GROUP') . '.</div>'
+        . 'Thank you for choosing ' . escapeBookingInvoiceHtml($_ENV['COMPANY_NAME'] ?? 'SM Lodge & SM Mahal') . '.</div>'
         . '</div></div></div></body></html>';
 }
 
@@ -271,7 +285,7 @@ function bookingMailConfig(): array
     $username = $get('MAIL_USERNAME');
     $password = $get('MAIL_PASSWORD');
     $replyToEmail = $get('MAIL_FROM_EMAIL', $username);
-    $fromName = $get('MAIL_FROM_NAME', 'SM GROUP');
+    $fromName = $get('MAIL_FROM_NAME', 'SM Lodge & SM Mahal');
     $encryption = strtolower((string) $get('MAIL_ENCRYPTION', 'tls'));
     if (
         !$host
@@ -287,6 +301,11 @@ function bookingMailConfig(): array
         || !in_array($encryption, ['tls', 'ssl', 'none'], true)
     ) {
         throw new RuntimeException('Booking email SMTP configuration is incomplete or invalid.');
+    }
+
+    if (strcasecmp($host, 'smtp.gmail.com') === 0) {
+        // Google displays App Passwords with spaces, but SMTP expects the contiguous value.
+        $password = str_replace(' ', '', $password);
     }
 
     if (strcasecmp($replyToEmail, $username) !== 0) {

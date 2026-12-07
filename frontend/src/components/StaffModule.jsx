@@ -3,7 +3,7 @@ import Select from 'react-select';
 import { staffApi } from '../services/staffApi';
 import { getAuthSession } from '../services/Utils';
 
-// Standard React Select styling adhering to the SM Groups Admin design system
+// Standard React Select styling adhering to the SM Lodge & SM Mahal Admin design system
 const reactSelectStyles = {
     control: (base, state) => ({
         ...base,

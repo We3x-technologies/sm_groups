@@ -249,7 +249,7 @@ const CateringPage = ({ onNavigate }) => {
       <main>
         {/* Hero Section */}
         <div className="page-hero page-hero--service">
-          <img src={serviceCatering} alt="SM Groups Catering Services" className="page-hero__bg-img" />
+          <img src={serviceCatering} alt="SM Lodge & SM Mahal Catering Services" className="page-hero__bg-img" />
           <div className="page-hero__overlay" />
           <div className="page-hero__content">
             <span className="page-hero__badge">Gourmet Catering</span>

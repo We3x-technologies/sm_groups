@@ -81,7 +81,7 @@ const DashboardLayout = ({ children, onNavigate, activePath = '/dashboard' }) =>
                                 {isStaff ? 'Staff Dashboard' : 'Admin Dashboard'}
                             </h1>
                             <span className="workspace-header-subtitle">
-                                {isStaff ? 'SM Groups Operations & Guest Management' : 'SM Groups Venue & Room Management'}
+                                {isStaff ? 'SM Lodge & SM Mahal Operations & Guest Management' : 'SM Lodge & SM Mahal Venue & Room Management'}
                             </span>
                         </div>
                     </div>

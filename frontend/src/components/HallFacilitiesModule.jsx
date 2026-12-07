@@ -4,7 +4,7 @@ import Pagination from './Pagination';
 import api, { hallFacilityApi } from '../services/api';
 
 /**
- * Custom React Select styling matching SM Groups Admin theme
+ * Custom React Select styling matching SM Lodge & SM Mahal Admin theme
  */
 const reactSelectStyles = {
     control: (base, state) => ({

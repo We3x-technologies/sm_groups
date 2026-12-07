@@ -99,38 +99,38 @@ function App() {
   // Dynamic Page Title
   useEffect(() => {
     const titles = {
-      '/': 'SM Groups — Premium Event Venues & Celebrations',
-      '/lodge': 'SM Lodge & Luxury Suites — SM Groups',
-      '/services/lodge': 'SM Lodge & Luxury Suites — SM Groups',
-      '/halls': 'Convention & Wedding Halls — SM Groups',
-      '/services/halls': 'Convention & Wedding Halls — SM Groups',
-      '/catering': 'Catering Services & Menus — SM Groups',
-      '/services/catering': 'Catering Services & Menus — SM Groups',
-      '/restaurant': 'Restaurant & Dining Packages — SM Groups',
-      '/services/restaurant': 'Restaurant & Dining Packages — SM Groups',
-      '/about': 'About Us — SM Groups',
-      '/gallery': 'Photo Gallery — SM Groups',
-      '/facilities': 'Facilities & Amenities — SM Groups',
-      '/contact': 'Contact Us — SM Groups',
-      '/login': 'Login — SM Groups',
-      '/register': 'Create Account — SM Groups',
-      '/profile': 'My Profile — SM Groups',
-      '/account': 'My Account — SM Groups',
-      '/my-bookings': 'My Reservations — SM Groups',
-      '/my-reservations': 'My Reservations — SM Groups',
+      '/': 'SM Lodge & SM Mahal — Premium Event Venues & Celebrations',
+      '/lodge': 'SM Lodge & Luxury Suites — SM Lodge & SM Mahal',
+      '/services/lodge': 'SM Lodge & Luxury Suites — SM Lodge & SM Mahal',
+      '/halls': 'Convention & Wedding Halls — SM Lodge & SM Mahal',
+      '/services/halls': 'Convention & Wedding Halls — SM Lodge & SM Mahal',
+      '/catering': 'Catering Services & Menus — SM Lodge & SM Mahal',
+      '/services/catering': 'Catering Services & Menus — SM Lodge & SM Mahal',
+      '/restaurant': 'Restaurant & Dining Packages — SM Lodge & SM Mahal',
+      '/services/restaurant': 'Restaurant & Dining Packages — SM Lodge & SM Mahal',
+      '/about': 'About Us — SM Lodge & SM Mahal',
+      '/gallery': 'Photo Gallery — SM Lodge & SM Mahal',
+      '/facilities': 'Facilities & Amenities — SM Lodge & SM Mahal',
+      '/contact': 'Contact Us — SM Lodge & SM Mahal',
+      '/login': 'Login — SM Lodge & SM Mahal',
+      '/register': 'Create Account — SM Lodge & SM Mahal',
+      '/profile': 'My Profile — SM Lodge & SM Mahal',
+      '/account': 'My Account — SM Lodge & SM Mahal',
+      '/my-bookings': 'My Reservations — SM Lodge & SM Mahal',
+      '/my-reservations': 'My Reservations — SM Lodge & SM Mahal',
     };
     if (cleanPath.startsWith('/dashboard')) {
-      document.title = 'Admin Dashboard — SM Groups';
+      document.title = 'Admin Dashboard — SM Lodge & SM Mahal';
     } else if (cleanPath.startsWith('/lodge/') || cleanPath.startsWith('/rooms/') || cleanPath.startsWith('/room/')) {
-      document.title = 'Room Details — SM Groups';
+      document.title = 'Room Details — SM Lodge & SM Mahal';
     } else if (cleanPath.startsWith('/halls/') || cleanPath.startsWith('/hall/')) {
-      document.title = 'Hall Details — SM Groups';
+      document.title = 'Hall Details — SM Lodge & SM Mahal';
     } else if (cleanPath.startsWith('/catering/')) {
-      document.title = 'Catering Package — SM Groups';
+      document.title = 'Catering Package — SM Lodge & SM Mahal';
     } else if (cleanPath.startsWith('/restaurant/')) {
-      document.title = 'Dining Details — SM Groups';
+      document.title = 'Dining Details — SM Lodge & SM Mahal';
     } else {
-      document.title = titles[cleanPath] || 'SM Groups — Premium Event Venues & Celebrations';
+      document.title = titles[cleanPath] || 'SM Lodge & SM Mahal — Premium Event Venues & Celebrations';
     }
   }, [cleanPath]);
 

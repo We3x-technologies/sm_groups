@@ -403,7 +403,7 @@ const MyBookingsPage = ({ onNavigate }) => {
         key: razorpayKeyId,
         amount: amountInPaise,
         currency: currency,
-        name: 'SM Groups',
+        name: 'SM Lodge & SM Mahal',
         description: `Room Booking ${booking.booking_reference ? `(${booking.booking_reference})` : `#${booking.id}`}`,
         order_id: razorpayOrderId,
         prefill: {

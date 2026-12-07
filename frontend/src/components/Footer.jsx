@@ -62,7 +62,7 @@ const Footer = ({ onNavigate }) => {
                 <span>SM</span>
               </div>
               <div className="footer__logo-text-group">
-                <span className="footer__logo-title">SM Groups</span>
+                <span className="footer__logo-title">SM Lodge & SM Mahal</span>
                 <span className="footer__logo-subtitle">CELEBRATING HOSPITALITY</span>
               </div>
             </a>
@@ -102,7 +102,7 @@ const Footer = ({ onNavigate }) => {
               </a>
 
               <a
-                href="mailto:smmahalandsmlodge@gmail.com"
+                href="mailto:smmahalandlodge@gmail.com"
                 className="footer__social-circle-btn"
                 aria-label="Email Us"
                 title="Send Email"
@@ -154,8 +154,8 @@ const Footer = ({ onNavigate }) => {
               </div>
 
               <div className="footer__contact-line">
-                <a href="mailto:smmahalandsmlodge@gmail.com" className="footer__contact-link">
-                  smmahalandsmlodge@gmail.com
+                <a href="mailto:smmahalandlodge@gmail.com" className="footer__contact-link">
+                  smmahalandlodge@gmail.com
                 </a>
               </div>
 
@@ -173,7 +173,7 @@ const Footer = ({ onNavigate }) => {
       <div className="footer__bottom-bar">
         <div className="footer__bottom-container">
           <p className="footer__copyright">
-            © {new Date().getFullYear()} <span className="footer__copyright-brand">SM Groups</span>. All Rights Reserved.
+            © {new Date().getFullYear()} <span className="footer__copyright-brand">SM Lodge & SM Mahal</span>. All Rights Reserved.
           </p>
 
           <div className="footer__bottom-actions">

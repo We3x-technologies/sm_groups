@@ -231,7 +231,7 @@ const HallDetailsPage = ({ hallId, onNavigate }) => {
                     </svg>
                   </div>
                   <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.4rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 6px' }}>{hall.name}</h3>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', margin: 0 }}>Exclusive Venue by SM Groups</p>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', margin: 0 }}>Exclusive Venue by SM Lodge & SM Mahal</p>
                   {hall.hall_type?.name && (
                     <span className="hall-details__showcase-badge" style={{ position: 'absolute', top: '16px', left: '16px' }}>
                       {hall.hall_type.name}

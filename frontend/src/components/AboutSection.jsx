@@ -43,7 +43,7 @@ const AboutSection = () => {
           <path d="M16 3.13a4 4 0 0 1 0 7.75" />
         </svg>
       ),
-      number: '2000+',
+      number: '200+',
       label: 'Guests Capacity',
     },
     {
@@ -73,7 +73,7 @@ const AboutSection = () => {
           <div className="about__img-primary-wrap">
             <img
               src={aboutVenue}
-              alt="SM Groups premium event hall with elegant table settings and chandelier lighting"
+              alt="SM Lodge & SM Mahal premium event hall with elegant table settings and chandelier lighting"
               className="about__img-primary"
               loading="lazy"
             />
@@ -85,7 +85,7 @@ const AboutSection = () => {
           <div className="about__img-secondary-wrap">
             <img
               src={aboutTeam}
-              alt="SM Groups event planning team arranging a luxury banquet table"
+              alt="SM Lodge & SM Mahal event planning team arranging a luxury banquet table"
               className="about__img-secondary"
               loading="lazy"
             />
@@ -103,7 +103,7 @@ const AboutSection = () => {
           {/* Section label */}
           <div className="about__label">
             <span className="about__label-line" aria-hidden="true"></span>
-            <span className="about__label-text">About SM Groups</span>
+            <span className="about__label-text">About SM Lodge & SM Mahal</span>
           </div>
 
           <h2 className="about__title">
@@ -112,7 +112,7 @@ const AboutSection = () => {
           </h2>
 
           <p className="about__lead">
-            For over 15 years, SM Groups has been the trusted name behind the region's 
+            For over 15 years, SM Lodge & SM Mahal has been the trusted name behind the region's 
             most memorable weddings, corporate events, and grand celebrations.
           </p>
 

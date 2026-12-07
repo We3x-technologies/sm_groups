@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import heroBg from '../assets/images/hero-bg.jpg';
+import heroMobileBg from '../assets/images/hero-bg-mobile.jpg';
 
 const HeroSection = ({ onNavigate }) => {
   const [isVisible, setIsVisible] = useState(false);
@@ -56,12 +57,15 @@ const HeroSection = ({ onNavigate }) => {
     >
       {/* Background Layer */}
       <div className="hero-section__bg">
-        <img
-          src={heroBg}
-          alt="SM Groups premium event hall"
-          className="hero-section__bg-image"
-          loading="eager"
-        />
+        <picture>
+          <source media="(max-width: 768px)" srcSet={heroMobileBg} />
+          <img
+            src={heroBg}
+            alt="SM Lodge & SM Mahal premium event hall"
+            className="hero-section__bg-image"
+            loading="eager"
+          />
+        </picture>
         <div className="hero-section__bg-overlay"></div>
         <div className="hero-section__bg-gradient"></div>
       </div>
@@ -126,7 +130,7 @@ const HeroSection = ({ onNavigate }) => {
           {/* Description */}
           <p className="hero-section__description">
             Experience world-class event spaces designed for life's most cherished celebrations. 
-            From intimate gatherings to grand galas, SM Groups delivers perfection in every detail.
+            From intimate gatherings to grand galas, SM Lodge & SM Mahal delivers perfection in every detail.
           </p>
 
           {/* CTA Buttons */}

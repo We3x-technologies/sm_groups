@@ -6,7 +6,7 @@ import serviceRestaurant from '../assets/images/service-restaurant.jpg';
 import serviceCatering from '../assets/images/service-catering.jpg';
 
 /**
- * Custom React Select styling matching SM Groups Admin theme
+ * Custom React Select styling matching SM Lodge & SM Mahal Admin theme
  */
 const reactSelectStyles = {
     control: (base, state) => ({

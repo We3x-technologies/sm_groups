@@ -150,7 +150,7 @@ const GallerySection = () => {
             Moments of Joy & <span className="gallery__title-accent">Celebration</span>
           </h2>
           <p className="gallery__subtitle">
-            Explore cherished weddings, receptions, and memorable celebrations hosted at SM Groups.
+            Explore cherished weddings, receptions, and memorable celebrations hosted at SM Lodge & SM Mahal.
           </p>
 
           {/* Filter Pills: All | Celebration | Wedding | Reception */}

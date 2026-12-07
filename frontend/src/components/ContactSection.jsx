@@ -110,8 +110,8 @@ const ContactSection = () => {
                 </div>
                 <div className="contact__info-content">
                   <span className="contact__info-label">EMAIL US</span>
-                  <a href="mailto:smmahalandsmlodge@gmail.com" className="contact__info-val">
-                    smmahalandsmlodge@gmail.com
+                  <a href="mailto:smmahalandlodge@gmail.com" className="contact__info-val">
+                    smmahalandlodge@gmail.com
                   </a>
                 </div>
               </div>

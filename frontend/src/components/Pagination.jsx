@@ -2,7 +2,7 @@ import React from 'react';
 
 /**
  * Reusable Admin Pagination Component
- * Consistent pagination control across all SM Groups admin listing modules.
+ * Consistent pagination control across all SM Lodge & SM Mahal admin listing modules.
  */
 const Pagination = ({
     currentPage = 1,

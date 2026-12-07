@@ -11,7 +11,7 @@ import aboutVenue from '../assets/images/about-venue.jpg';
 import aboutTeam from '../assets/images/about-team.jpg';
 
 /**
- * Custom React Select styling matching SM Groups Admin theme
+ * Custom React Select styling matching SM Lodge & SM Mahal Admin theme
  */
 const reactSelectStyles = {
     control: (base, state) => ({

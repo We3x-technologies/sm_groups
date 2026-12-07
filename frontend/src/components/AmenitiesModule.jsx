@@ -4,7 +4,7 @@ import Pagination from './Pagination';
 import api, { amenityApi } from '../services/api';
 
 /**
- * Custom React Select styling matching SM Groups Admin theme
+ * Custom React Select styling matching SM Lodge & SM Mahal Admin theme
  */
 const reactSelectStyles = {
     control: (base, state) => ({
@@ -290,7 +290,7 @@ const generateSlug = (text) => {
 };
 
 /**
- * Initial standard amenities list for SM Groups Lodge & Suites
+ * Initial standard amenities list for SM Lodge & SM Mahal Lodge & Suites
  */
 export const INITIAL_AMENITIES = [
     {
@@ -416,7 +416,7 @@ export const INITIAL_AMENITIES = [
 ];
 
 /**
- * Amenity Module Component for SM Groups Admin Dashboard
+ * Amenity Module Component for SM Lodge & SM Mahal Admin Dashboard
  */
 const AmenitiesModule = () => {
     const [amenities, setAmenities] = useState(INITIAL_AMENITIES);
@@ -686,7 +686,7 @@ const AmenitiesModule = () => {
                 <div className="dashboard-page-header__info">
                     <h2 className="dashboard-page-header__title">Amenity Management</h2>
                     <p className="dashboard-page-header__desc">
-                        Manage all room features, convenience offerings, and guest services for SM Groups Lodge & Suites.
+                        Manage all room features, convenience offerings, and guest services for SM Lodge & SM Mahal Lodge & Suites.
                     </p>
                 </div>
                 <div className="dashboard-page-header__actions">

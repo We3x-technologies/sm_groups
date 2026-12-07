@@ -92,7 +92,7 @@ const ServicesSection = ({ onNavigate }) => {
       href: '/restaurant',
       description: 'Delicious Chettinad recipes, gourmet dining packages, and multi-cuisine flavors.',
       image: serviceRestaurant,
-      alt: 'Elegant restaurant interior at SM Groups',
+      alt: 'Elegant restaurant interior at SM Lodge & SM Mahal',
       icon: (
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
           <path d="M18 2v20M21 2v4a3 3 0 0 1-3 3M3 2v7a3 3 0 0 0 3 3h0a3 3 0 0 0 3-3V2M6 12v10" />

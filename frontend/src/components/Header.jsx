@@ -173,7 +173,7 @@ const Header = ({ onNavigate, currentPage = '/' }) => {
           {/* Logo */}
           <a href="/" className="header__logo" onClick={(e) => handleNavClick(e, '/')}>
             <span className="header__logo-icon">SM</span>
-            <span className="header__logo-text">Groups</span>
+            <span className="header__logo-text">SM Lodge & SM Mahal</span>
           </a>
 
           {/* Desktop Navigation */}
@@ -340,7 +340,7 @@ const Header = ({ onNavigate, currentPage = '/' }) => {
         <div className="header__mobile-header">
           <a href="/" className="header__logo" onClick={(e) => handleNavClick(e, '/')}>
             <span className="header__logo-icon">SM</span>
-            <span className="header__logo-text">Groups</span>
+            <span className="header__logo-text">SM Lodge & SM Mahal</span>
           </a>
           <button
             className="header__mobile-close"

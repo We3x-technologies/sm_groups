@@ -4,7 +4,7 @@ import { dashboardApi } from '../services/dashboardApi';
 import { normalizeLead, getAuthSession } from '../services/Utils';
 
 /**
- * Custom React Select styling matching SM Groups Admin theme
+ * Custom React Select styling matching SM Lodge & SM Mahal Admin theme
  */
 const reactSelectStyles = {
     control: (base, state) => ({
@@ -495,7 +495,7 @@ const AdminDashboard = () => {
                     <p className="dashboard-page-header__desc">
                         {isStaff
                             ? 'Real-time operations console for your assigned leads, reservations, and venue activity.'
-                            : 'Real-time management console for SM Groups wedding halls, guest suites, catering, and reservations.'}
+                            : 'Real-time management console for SM Lodge & SM Mahal wedding halls, guest suites, catering, and reservations.'}
                     </p>
                 </div>
                 <div className="dashboard-header-actions">

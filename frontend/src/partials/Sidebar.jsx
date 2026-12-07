@@ -356,7 +356,7 @@ const Sidebar = ({ handleLogout, mobileOpen, onCloseMobile, activePath = '/dashb
                         <span>SM</span>
                     </div>
                     <div className="sidebar-brand-text-wrap">
-                        <span className="sidebar-brand-title">SM Groups</span>
+                        <span className="sidebar-brand-title">SM Lodge & SM Mahal</span>
                         <span className="sidebar-brand-badge">
                             {isStaff ? 'STAFF CONSOLE' : 'ADMIN CONSOLE'}
                         </span>

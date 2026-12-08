@@ -131,7 +131,6 @@ function renderBookingInvoiceHtml(array $booking): string
 
     $paymentMethod = $booking['manual_payment_method']
         ?: ($booking['gateway_payment_method'] ?: 'Not recorded');
-    $paymentId = $booking['razorpay_payment_id'] ?: '—';
     $amountReceived = (string) ($booking['booking_source'] ?? '') === 'online'
         && (string) ($booking['payment_status'] ?? '') === 'paid'
         ? (float) $booking['total_amount']
@@ -140,10 +139,10 @@ function renderBookingInvoiceHtml(array $booking): string
 
     return '<!doctype html><html><head><meta charset="utf-8"><style>'
         . '@page{margin:28px 34px}body{font-family:"DejaVu Sans",sans-serif;color:#172033;font-size:11px}'
-        . '.top{background:#102a43;color:#fff;padding:14px 18px;border-radius:8px;width:100%;border-collapse:collapse}'
+        . '.top{background:#fff;color:#000;padding:14px 18px;border:1px solid #cbd5e1;border-radius:8px;width:100%;margin:0 auto;border-collapse:collapse}'
         . '.logo-cell{width:76px;vertical-align:middle}.logo{width:68px;height:68px;border-radius:50%}'
         . '.brand-cell{vertical-align:middle}.brand{font-size:20px;font-weight:bold}'
-        . '.company-details{color:#d9e2ec;font-size:8px;line-height:1.55;margin-top:4px}'
+        . '.company-details{color:#000;font-size:8px;line-height:1.55;margin-top:4px}'
         . '.title-cell{vertical-align:top;text-align:right;width:34%}.title{font-size:17px;font-weight:bold}'
         . '.muted{color:#64748b;font-size:9px}'
         . '.meta{width:100%;margin-top:20px;border-collapse:collapse}.meta td{width:50%;vertical-align:top;padding:7px 0}'
@@ -155,16 +154,17 @@ function renderBookingInvoiceHtml(array $booking): string
         . '</style></head><body>'
         . '<table class="top"><tr><td class="logo-cell"><img class="logo" src="' . $logo . '" alt="SM Lodge and Mahal"></td>'
         . '<td class="brand-cell"><div class="brand">' . $companyName . '</div>'
-        . '<div class="company-details">Email: smmahalandlodge@gmail.com<br>'
+        . '<div class="company-details">No.07/07, Kottaiyur main road, near water tank, Karaikudi - 630002<br>'
+        . 'Email: smmahalandlodge@gmail.com<br>'
         . 'Mobile: (+91 81481 65115, +91 81482 75115)<br>GSTIN: 33CAJPS9992L1ZN</div></td>'
         . '<td class="title-cell"><div class="title">BOOKING INVOICE</div>'
-        . '<div class="muted" style="color:#d9e2ec;margin-top:7px">Booking reference: '
+        . '<div class="muted" style="color:#000;margin-top:7px">Booking reference: '
         . $bookingReference . '</div></td></tr></table>'
         . '<table class="meta"><tr><td><strong>Guest</strong><br>' . $customerName . '<br>'
         . $customerEmail . '<br>' . $customerPhone . '</td><td class="right">'
         . '<strong>Stay details</strong><br>Check-in: ' . $checkIn . '<br>Check-out: ' . $checkOut
         . '<br>Guests: ' . $guests . '<br>Payment: ' . escapeBookingInvoiceHtml($paymentMethod)
-        . '<br>Payment reference: ' . escapeBookingInvoiceHtml($paymentId) . '</td></tr></table>'
+        . '</td></tr></table>'
         . '<h3>Room details</h3><table class="items"><thead><tr><th>Room</th><th class="right">Stay</th>'
         . '<th class="right">Rate</th><th class="right">Tariff</th></tr></thead><tbody>'
         . $rows . '</tbody></table>'

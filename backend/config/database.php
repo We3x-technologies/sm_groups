@@ -10,6 +10,21 @@ $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
 
 $dotenv->load();
 
+$appTimezone = $_ENV['APP_TIMEZONE'] ?? 'Asia/Kolkata';
+try {
+    $appDateTimeZone = new DateTimeZone($appTimezone);
+} catch (Exception $e) {
+    error_log('Invalid APP_TIMEZONE configuration: ' . $e->getMessage());
+    http_response_code(500);
+    header('Content-Type: application/json; charset=UTF-8');
+    echo json_encode([
+        'status' => false,
+        'message' => 'Application timezone configuration is invalid.'
+    ]);
+    exit;
+}
+date_default_timezone_set($appTimezone);
+
 // ============================================================
 // REQUIRED ENVIRONMENT VARIABLES
 // ============================================================
@@ -104,5 +119,17 @@ if (!$conn->set_charset('utf8mb4')) {
         'message' => 'Failed to configure database charset.'
     ]);
 
+    exit;
+}
+
+$databaseTimezoneOffset = (new DateTimeImmutable('now', $appDateTimeZone))->format('P');
+if (!$conn->query("SET time_zone = '{$databaseTimezoneOffset}'")) {
+    error_log('Failed to configure database session timezone: ' . $conn->error);
+    http_response_code(500);
+    header('Content-Type: application/json; charset=UTF-8');
+    echo json_encode([
+        'status' => false,
+        'message' => 'Failed to configure database timezone.'
+    ]);
     exit;
 }
